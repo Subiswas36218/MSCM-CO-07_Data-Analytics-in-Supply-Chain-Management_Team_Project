@@ -1,0 +1,5 @@
+Parameter,Value
+learning_rate,1.5
+n_estimators,400
+loss,linear
+random_state,42

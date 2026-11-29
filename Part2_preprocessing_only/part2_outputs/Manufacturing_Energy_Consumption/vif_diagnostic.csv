@@ -1,0 +1,17 @@
+feature,VIF
+Production_Volume_units,7.415817265825915
+Ambient_Temperature_C,7.318184565260371
+season_cos,6.195765134716653
+Operating_Hours_per_Day,4.9002457040189284
+Cycle_Time_sec,4.657705183417866
+Tool_Wear_Index,3.8689416407306974
+Spindle_Load_pct,3.5710262873998193
+Vibration_mm_s,3.3745034256527116
+Days_Since_Maintenance,3.1237645982614963
+Product_Complexity_Index,2.929811727944451
+Machine_Age_years,2.516817983187001
+Average_Machine_Temperature_C,2.208959367100784
+Material_Hardness_HB,1.6187813179724002
+Humidity_pct,1.5603912190632108
+season_sin,1.5218900622258094
+Operator_Experience_years,1.0015429319056333

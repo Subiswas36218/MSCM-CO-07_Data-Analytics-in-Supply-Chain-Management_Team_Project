@@ -1,0 +1,6 @@
+Parameter,Value
+learning_rate,0.1
+max_depth,2
+n_estimators,800
+loss,huber
+random_state,42

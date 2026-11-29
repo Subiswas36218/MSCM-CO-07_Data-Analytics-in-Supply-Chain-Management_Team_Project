@@ -1,0 +1,2 @@
+feature,Q1_train,Q3_train,IQR_train,lower_IQR_reference_fence,upper_IQR_reference_fence,low_values_below_fence_train,high_values_above_fence_train,min_train_original,max_train_original,automatic_winsorization
+Distance_to_Terminal_km,35.35,86.2275,50.877500000000005,-40.96625000000001,162.54375000000002,0,455,5.0,842.05,not applied — retain pending geography/unit verification

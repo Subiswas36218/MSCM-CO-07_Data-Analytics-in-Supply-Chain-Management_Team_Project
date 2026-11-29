@@ -1,0 +1,12 @@
+field_with_missingness,grouping_variable,chi_square,degrees_of_freedom,chi_square_p_value,missing_rate_by_group
+Shift,Machine_Type,1.4775261366992494,3,0.6874669147427663,CNC_Grinder: 0.1%; CNC_Lathe: 0.1%; CNC_Mill: 0.0%; Laser_Cutter: 0.1%
+Cycle_Time_sec,Machine_Type,1.437110608391941,3,0.6968593162760373,CNC_Grinder: 1.2%; CNC_Lathe: 1.1%; CNC_Mill: 0.9%; Laser_Cutter: 0.9%
+Cycle_Time_sec,Shift,2.6444096590861474,2,0.2665469629919933,Day: 0.8%; Evening: 1.2%; Night: 1.2%; nan: 0.0%
+Average_Machine_Temperature_C,Machine_Type,6.334613851668398,3,0.09641815608766409,CNC_Grinder: 5.1%; CNC_Lathe: 4.2%; CNC_Mill: 4.6%; Laser_Cutter: 6.0%
+Average_Machine_Temperature_C,Shift,1.6959225925427241,2,0.4282871932031862,Day: 4.7%; Evening: 5.4%; Night: 4.9%; nan: 0.0%
+Vibration_mm_s,Machine_Type,7.707821582153169,3,0.0524523254391056,CNC_Grinder: 5.5%; CNC_Lathe: 6.6%; CNC_Mill: 6.2%; Laser_Cutter: 4.5%
+Vibration_mm_s,Shift,0.8474948981416393,2,0.6545891781402922,Day: 5.7%; Evening: 6.2%; Night: 5.6%; nan: 0.0%
+Tool_Wear_Index,Machine_Type,0.7061293692936295,3,0.8717613213132921,CNC_Grinder: 6.1%; CNC_Lathe: 6.6%; CNC_Mill: 6.1%; Laser_Cutter: 6.4%
+Tool_Wear_Index,Shift,1.3458169746835058,2,0.510222442116415,Day: 6.6%; Evening: 5.9%; Night: 6.1%; nan: 20.0%
+Humidity_pct,Machine_Type,3.79527183169548,3,0.28443657525874294,CNC_Grinder: 3.8%; CNC_Lathe: 2.7%; CNC_Mill: 3.4%; Laser_Cutter: 2.9%
+Humidity_pct,Shift,1.7854962450777558,2,0.40952876967554863,Day: 3.5%; Evening: 2.9%; Night: 3.0%; nan: 0.0%

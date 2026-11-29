@@ -1,0 +1,11 @@
+Model_or_variant,Parameter,Selected_value,Grid_min,Grid_max,Note
+Random Forest Regressor,model__max_depth,20.0,10.0,20.0,NOTE Random Forest Regressor: model__max_depth=20 is at the edge of the searched grid
+Random Forest Regressor,model__min_samples_leaf,1.0,1.0,5.0,NOTE Random Forest Regressor: model__min_samples_leaf=1 is at the edge of the searched grid
+Random Forest Regressor,model__n_estimators,300.0,100.0,300.0,NOTE Random Forest Regressor: model__n_estimators=300 is at the edge of the searched grid
+Gradient Boosting Regressor,model__max_depth,2.0,2.0,4.0,NOTE Gradient Boosting Regressor: model__max_depth=2 is at the edge of the searched grid
+Gradient Boosting Regressor,model__n_estimators,800.0,200.0,800.0,NOTE Gradient Boosting Regressor: model__n_estimators=800 is at the edge of the searched grid
+AdaBoost Regressor,model__learning_rate,1.5,0.5,1.5,NOTE AdaBoost Regressor: model__learning_rate=1.5 is at the edge of the searched grid
+AdaBoost Regressor,model__n_estimators,400.0,100.0,400.0,NOTE AdaBoost Regressor: model__n_estimators=400 is at the edge of the searched grid
+XGBoost Regressor,model__max_depth,3.0,3.0,6.0,NOTE XGBoost Regressor: model__max_depth=3 is at the edge of the searched grid
+XGBoost Regressor,model__n_estimators,800.0,200.0,800.0,NOTE XGBoost Regressor: model__n_estimators=800 is at the edge of the searched grid
+XGBoost Regressor,model__subsample,0.8,0.8,1.0,NOTE XGBoost Regressor: model__subsample=0.8 is at the edge of the searched grid

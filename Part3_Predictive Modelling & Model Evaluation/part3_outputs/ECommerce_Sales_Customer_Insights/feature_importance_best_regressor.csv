@@ -1,0 +1,12 @@
+Feature,Importance_mean,Importance_std,Importance_method
+Age,0.29187198992428254,0.0,Aggregated tree impurity importance
+Month_sin,0.12407375041888288,0.0,Aggregated tree impurity importance
+Month_cos,0.09554401872553318,0.0,Aggregated tree impurity importance
+Quantity,0.09340455994685982,0.0,Aggregated tree impurity importance
+Product Name,0.09258981652335264,0.0,Aggregated tree impurity importance
+Region,0.08075312231762041,0.0,Aggregated tree impurity importance
+Weekday_cos,0.07054318966547873,0.0,Aggregated tree impurity importance
+Weekday_sin,0.06437774241718966,0.0,Aggregated tree impurity importance
+Unit Price,0.054190081655522,0.0,Aggregated tree impurity importance
+Gender,0.019548574142168172,0.0,Aggregated tree impurity importance
+Is_Weekend,0.013103154263109946,0.0,Aggregated tree impurity importance

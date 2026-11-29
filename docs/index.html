@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive architecture explorer for the DASCM 2026 three-part supply-chain analytics project.">
+  <title>DASCM 2026 | Interactive System Architecture</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #5c6880;
+      --line: #dbe2ec;
+      --surface: #ffffff;
+      --surface-2: #f4f7fb;
+      --navy: #17345f;
+      --blue: #2563eb;
+      --teal: #0f766e;
+      --violet: #6d48c7;
+      --amber: #a65d09;
+      --shadow: 0 14px 40px rgba(23, 32, 51, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(180deg, #edf3fb 0, #f8fafc 330px, #f8fafc 100%);
+    }
+    .wrap { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+    header { padding: 44px 0 28px; }
+    .eyebrow { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.08; margin: 12px 0; letter-spacing: -.04em; }
+    header p { max-width: 760px; color: var(--muted); font-size: 1.05rem; line-height: 1.65; margin: 0; }
+    .toplinks { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+    .toplinks a { color: var(--navy); font-weight: 700; font-size: .9rem; text-decoration: none; border-bottom: 1px solid #8da4c4; padding-bottom: 2px; }
+    main { padding: 12px 0 64px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 24px; margin-bottom: 20px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 18px; }
+    h2 { font-size: 1.28rem; margin: 0; letter-spacing: -.02em; }
+    .section-head p, .hint { color: var(--muted); font-size: .9rem; line-height: 1.5; margin: 5px 0 0; }
+    .dataset-tabs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+    .dataset-tab {
+      appearance: none; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+      border-radius: 13px; padding: 13px 14px; text-align: left; cursor: pointer; font: inherit;
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .dataset-tab:hover { transform: translateY(-2px); border-color: #9ab2d4; }
+    .dataset-tab[aria-pressed="true"] { border-color: var(--blue); background: #eef4ff; box-shadow: inset 0 0 0 1px var(--blue); }
+    .dataset-tab strong { display: block; font-size: .9rem; line-height: 1.25; }
+    .dataset-tab span { display: block; color: var(--muted); font-size: .75rem; margin-top: 5px; }
+    .architecture { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; align-items: stretch; margin-top: 20px; }
+    .stage {
+      position: relative; min-height: 154px; padding: 16px 13px; border-radius: 16px; border: 1px solid var(--line);
+      color: var(--ink); background: white; text-align: left; font: inherit; cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+    .stage:not(:last-child)::after {
+      content: "›"; position: absolute; top: 50%; right: -12px; transform: translate(50%,-50%);
+      z-index: 2; width: 22px; height: 22px; display: grid; place-items: center;
+      color: var(--blue); background: white; border: 1px solid var(--line); border-radius: 50%; font-size: 1.25rem; font-weight: 800;
+    }
+    .stage:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(23,32,51,.08); }
+    .stage[aria-pressed="true"] { border: 2px solid var(--blue); padding: 15px 12px; box-shadow: 0 0 0 4px #dce8ff; }
+    .stage .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; font-size: .78rem; font-weight: 800; margin-bottom: 14px; background: #e8efff; color: var(--blue); }
+    .stage[data-stage="eda"] .num { background: #e4f5f1; color: var(--teal); }
+    .stage[data-stage="prep"] .num { background: #f0eaff; color: var(--violet); }
+    .stage[data-stage="model"] .num { background: #fff1dc; color: var(--amber); }
+    .stage[data-stage="evaluate"] .num { background: #e9eef5; color: var(--navy); }
+    .stage b { display: block; font-size: .9rem; line-height: 1.25; }
+    .stage small { display: block; color: var(--muted); font-size: .76rem; line-height: 1.4; margin-top: 7px; }
+    .detail-layout { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(260px,.8fr); gap: 16px; margin-top: 20px; }
+    .detail-card { border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: var(--surface-2); min-height: 205px; }
+    .detail-card h3 { margin: 0 0 9px; font-size: 1.05rem; }
+    .detail-card p { margin: 0; color: var(--muted); line-height: 1.6; font-size: .91rem; }
+    .detail-card ul { margin: 12px 0 0; padding-left: 19px; color: var(--ink); line-height: 1.65; font-size: .88rem; }
+    .detail-card .tag { display: inline-block; border-radius: 999px; background: #e7edf7; color: var(--navy); padding: 5px 9px; font-size: .72rem; font-weight: 800; margin: 0 5px 8px 0; }
+    .snapshot { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 17px; }
+    .snapshot > div { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .snapshot label { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: .68rem; font-weight: 800; margin-bottom: 7px; }
+    .snapshot strong { font-size: .93rem; line-height: 1.4; display: block; }
+    .flow-foot { color: var(--muted); font-size: .82rem; margin: 14px 2px 0; line-height: 1.5; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: .78rem; }
+    .legend span::before { content: ""; display: inline-block; vertical-align: middle; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; background: var(--blue); }
+    .legend span:nth-child(2)::before { background: var(--teal); }
+    .legend span:nth-child(3)::before { background: var(--violet); }
+    .legend span:nth-child(4)::before { background: var(--amber); }
+    .outputs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+    .output { border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); padding: 15px; }
+    .output b { display: block; margin-bottom: 6px; font-size: .87rem; }
+    .output p { margin: 0; color: var(--muted); font-size: .81rem; line-height: 1.5; }
+    footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 4px 0 34px; }
+    @media (max-width: 900px) {
+      .architecture { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .stage:not(:last-child)::after { display: none; }
+      .stage:last-child { grid-column: 1 / -1; }
+      .dataset-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .outputs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 22px, 1180px); }
+      header { padding-top: 30px; }
+      .panel { padding: 17px; border-radius: 16px; }
+      .architecture, .detail-layout, .snapshot, .outputs { grid-template-columns: 1fr; }
+      .stage, .stage:last-child { min-height: auto; }
+      .section-head { display: block; }
+      .legend { margin-top: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="eyebrow">MSCM-CO-07 · DASCM 2026</div>
+    <h1>Supply-chain analytics<br>system architecture</h1>
+    <p>Explore how the four analytical workstreams move from raw operational records through exploratory analysis, leakage-safe preprocessing and supervised learning to evaluation and supply-chain decisions.</p>
+    <nav class="toplinks" aria-label="Related project links">
+      <a href="https://github.com/Subiswas36218/MSCM-CO-07_Data-Analytics-in-Supply-Chain-Management_Team_Project">Open GitHub repository ↗</a>
+      <a href="https://github.com/Subiswas36218/MSCM-CO-07_Data-Analytics-in-Supply-Chain-Management_Team_Project/blob/main/README.md">Read project README ↗</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" aria-labelledby="dataset-title">
+      <div class="section-head">
+        <div>
+          <h2 id="dataset-title">Choose an analytical workstream</h2>
+          <p>Dataset selection updates the target, modelling task, and dataset-specific safeguards.</p>
+        </div>
+        <div class="legend" aria-label="Pipeline stage legend">
+          <span>Data / source</span><span>EDA</span><span>Preprocessing</span><span>Modelling</span>
+        </div>
+      </div>
+      <div class="dataset-tabs" role="group" aria-label="Select dataset">
+        <button class="dataset-tab" data-dataset="manufacturing" aria-pressed="true">
+          <strong>01 · Manufacturing energy</strong><span>Regression · Energy_Consumption_kWh</span>
+        </button>
+        <button class="dataset-tab" data-dataset="port" aria-pressed="false">
+          <strong>02 · Port logistics</strong><span>Multiclass · Recommended_Dispatch_Action</span>
+        </button>
+        <button class="dataset-tab" data-dataset="smart" aria-pressed="false">
+          <strong>03 · Smart logistics</strong><span>Classification · Logistics_Delay</span>
+        </button>
+        <button class="dataset-tab" data-dataset="ecommerce" aria-pressed="false">
+          <strong>04 · E-commerce</strong><span>Regression · Shipping Fee</span>
+        </button>
+      </div>
+
+      <div class="architecture" role="group" aria-label="Click a pipeline stage to inspect it">
+        <button class="stage" data-stage="source" aria-pressed="false">
+          <span class="num">01</span><b>Source data</b><small>CSV input, schema, target and data provenance</small>
+        </button>
+        <button class="stage" data-stage="eda" aria-pressed="false">
+          <span class="num">02</span><b>Part 1 · EDA</b><small>Profile, quality audit, distributions and relationships</small>
+        </button>
+        <button class="stage" data-stage="prep" aria-pressed="true">
+          <span class="num">03</span><b>Part 2 · Preprocess</b><small>Split, impute, encode, scale and engineer features</small>
+        </button>
+        <button class="stage" data-stage="model" aria-pressed="false">
+          <span class="num">04</span><b>Part 3 · Model</b><small>Fit candidate algorithms and compare cross-validation</small>
+        </button>
+        <button class="stage" data-stage="evaluate" aria-pressed="false">
+          <span class="num">05</span><b>Evaluate & decide</b><small>Test metrics, diagnostics and operational interpretation</small>
+        </button>
+      </div>
+
+      <div class="detail-layout">
+        <article class="detail-card" aria-live="polite" aria-atomic="true">
+          <div id="stage-tags"></div>
+          <h3 id="stage-heading">Part 2 · Preprocessing</h3>
+          <p id="stage-description">Split the data before fitting transformations. Learn imputers, encoders and scalers only from training partitions; place those steps inside the cross-validation pipeline.</p>
+          <ul id="stage-bullets">
+            <li>Use an 80/20 hold-out split; stratify classification tasks.</li>
+            <li>Distinguish structural missingness from unknown values.</li>
+            <li>Apply selective outlier treatment and retain meaningful operational values.</li>
+            <li>Fit preprocessing on training folds only to prevent leakage.</li>
+          </ul>
+        </article>
+        <aside class="detail-card" aria-live="polite" aria-atomic="true">
+          <h3 id="dataset-heading">Manufacturing Energy Consumption</h3>
+          <p id="dataset-description">Regression workstream to estimate manufacturing energy use from production, machine, operator, maintenance and environmental characteristics.</p>
+          <div class="snapshot">
+            <div><label>Source file</label><strong id="dataset-file">regression_manufacturing.csv</strong></div>
+            <div><label>Prediction target</label><strong id="dataset-target">Energy_Consumption_kWh</strong></div>
+            <div><label>Task type</label><strong id="dataset-task">Regression</strong></div>
+          </div>
+          <p class="flow-foot" id="dataset-safeguard">Safeguard: keep the raw observations available for audit; exclude unusable target records and apply only documented data-quality rules.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="outputs-title">
+      <div class="section-head">
+        <div>
+          <h2 id="outputs-title">Evidence and deliverables by stage</h2>
+          <p>Each stage produces an auditable artifact that feeds the next stage.</p>
+        </div>
+      </div>
+      <div class="outputs">
+        <div class="output"><b>Part 1 · EDA evidence</b><p>Data profile, quality log, missingness and outlier analyses, target plots and relationship visualizations.</p></div>
+        <div class="output"><b>Part 2 · Processed data</b><p>Train/test feature matrices, fitted preprocessing pipeline, transformation audit and before/after plots.</p></div>
+        <div class="output"><b>Part 3 · Model evidence</b><p>Cross-validation summaries, tuned parameters, hold-out predictions, metrics and model diagnostics.</p></div>
+        <div class="output"><b>Decision support</b><p>Interpretable findings, operational what-if scenarios, limitations, monitoring needs and recommendations.</p></div>
+      </div>
+      <p class="flow-foot">The architecture is methodological: it describes the intended four-dataset, three-part workflow. The README documents which notebook and dataset files are currently present in the public repository snapshot.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">DASCM 2026 · Interactive architecture explorer · Built with self-contained HTML, CSS and JavaScript</footer>
+
+  <script>
+    const datasets = {
+      manufacturing: {
+        name: "Manufacturing Energy Consumption",
+        description: "Regression workstream to estimate manufacturing energy use from production, machine, operator, maintenance and environmental characteristics.",
+        file: "regression_manufacturing.csv",
+        target: "Energy_Consumption_kWh",
+        task: "Regression",
+        safeguard: "Safeguard: preserve the raw observations for audit, exclude records with unusable targets, and do not automatically winsorize target extremes.",
+        models: "Linear Regression · Random Forest · Gradient Boosting · AdaBoost · XGBoost",
+      },
+      port: {
+        name: "Port Logistics Dispatching",
+        description: "Multiclass workstream to recommend a dispatch action using route, terminal, vehicle, congestion, timing and operational conditions.",
+        file: "classification_logistics.csv",
+        target: "Recommended_Dispatch_Action",
+        task: "Six-class classification",
+        safeguard: "Safeguard: preserve the original alternative-route blanks for audit, represent unavailable routes with a post-split zero plus availability flag, and retain Distance_to_Terminal_km and Queue_Length_vehicles uncapped.",
+        models: "Logistic Regression · Decision Tree · Random Forest · Gradient Boosting · AdaBoost",
+      },
+      smart: {
+        name: "Smart Logistics Supply Chain",
+        description: "Classification workstream to identify logistics-delay risk and support earlier shipment or operations interventions.",
+        file: "smart_logistics_dataset.csv",
+        target: "Logistics_Delay",
+        task: "Classification",
+        safeguard: "Safeguard: exclude post-outcome fields such as Shipment_Status and Logistics_Delay_Reason when they directly reveal the target; confirm target encoding in the notebook.",
+        models: "Logistic Regression · Decision Tree · Random Forest · Gradient Boosting · AdaBoost",
+      },
+      ecommerce: {
+        name: "E-Commerce Sales & Customer Insights",
+        description: "Regression workstream to estimate shipping-fee variation from order, product, customer and regional characteristics.",
+        file: "realistic_e_commerce_sales_data.csv",
+        target: "Shipping Fee",
+        task: "Regression",
+        safeguard: "Safeguard: exclude customer identifiers and post-shipment status fields; audit Total Price against Unit Price × Quantity before deciding how to use it.",
+        models: "Linear Regression · Decision Tree · Random Forest · Gradient Boosting · AdaBoost",
+      },
+    };
+
+    const stages = {
+      source: {
+        title: "Source data",
+        tags: ["Input layer", "Data provenance"],
+        description: "Load the supplied CSV without silently changing source values. Establish the target, feature definitions, data types, units, and provenance before analysis.",
+        bullets: [
+          "Keep the raw file as the immutable reference for audit.",
+          "Check row and column counts, schema, target availability, and data types.",
+          "Record dataset-specific assumptions and any unresolved definition questions.",
+        ],
+      },
+      eda: {
+        title: "Part 1 · Exploratory data analysis",
+        tags: ["Profiling", "Data quality", "Visualization"],
+        description: "Understand the data before transformation. Use statistical summaries and visual evidence to separate genuine patterns from data-quality problems.",
+        bullets: [
+          "Profile missingness, duplicates, identifier conflicts, ranges and category levels.",
+          "Inspect target distributions, class balance, univariate and multivariate relationships.",
+          "Screen outliers using IQR/Z-scores, then evaluate them against domain meaning.",
+          "Record possible leakage fields, hypotheses and questions for the data owner.",
+        ],
+      },
+      prep: {
+        title: "Part 2 · Preprocessing",
+        tags: ["80/20 split", "Leakage-safe", "Feature engineering"],
+        description: "Build the model matrix with transformations learned from training data only. Cross-validation pipelines must refit preprocessing inside each fold.",
+        bullets: [
+          "Split before fitting imputation, encoding, scaling or feature-selection steps.",
+          "Use stratification for classification and preserve a final untouched test set.",
+          "Apply selective outlier handling; preserve structural missingness and meaningful counts/measurements.",
+          "Encode nominal/ordinal variables, scale numeric features and engineer defensible domain predictors.",
+        ],
+      },
+      model: {
+        title: "Part 3 · Predictive modelling",
+        tags: ["Five model families", "Cross-validation", "Tuning"],
+        description: "Fit comparable candidate models through the same leakage-safe preprocessing design. Select models using training-only cross-validation rather than test-set results.",
+        bullets: [
+          "Compare five model families selected for the dataset's regression or classification task.",
+          "Use cross-validation for model comparison and grid search where specified.",
+          "Keep random seeds and model parameters documented.",
+          "Refit the selected pipeline on the full training partition before final testing.",
+        ],
+      },
+      evaluate: {
+        title: "Evaluate & decide",
+        tags: ["Held-out test", "Diagnostics", "Decision support"],
+        description: "Evaluate once on the held-out test set, examine where errors occur, and explain what model performance means for operational decisions.",
+        bullets: [
+          "Regression: MAE, MSE, RMSE, MAPE and R² with residual diagnostics.",
+          "Classification: confusion matrix, accuracy, weighted/macro precision, recall, F1 and ROC-AUC where available.",
+          "Inspect class-wise or segment-wise weaknesses, calibration/confidence and feature importance.",
+          "Translate performance into practical recommendations, limitations and monitoring requirements.",
+        ],
+      },
+    };
+
+    let activeDataset = "manufacturing";
+    let activeStage = "prep";
+
+    function renderDataset() {
+      const d = datasets[activeDataset];
+      document.querySelectorAll("[data-dataset]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.dataset === activeDataset));
+      });
+      document.getElementById("dataset-heading").textContent = d.name;
+      document.getElementById("dataset-description").textContent = d.description;
+      document.getElementById("dataset-file").textContent = d.file;
+      document.getElementById("dataset-target").textContent = d.target;
+      document.getElementById("dataset-task").textContent = d.task;
+      document.getElementById("dataset-safeguard").textContent = d.safeguard;
+    }
+
+    function renderStage() {
+      const s = stages[activeStage];
+      document.querySelectorAll("[data-stage]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.stage === activeStage));
+      });
+      document.getElementById("stage-tags").innerHTML = s.tags.map((tag) => `<span class="tag">${tag}</span>`).join("");
+      document.getElementById("stage-heading").textContent = s.title;
+      document.getElementById("stage-description").textContent = s.description;
+      const bullets = [...s.bullets];
+      if (activeStage === "model") bullets.unshift(`Current workstream model families: ${datasets[activeDataset].models}.`);
+      document.getElementById("stage-bullets").replaceChildren(...bullets.map((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        return li;
+      }));
+    }
+
+    document.querySelectorAll("[data-dataset]").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeDataset = button.dataset.dataset;
+        renderDataset();
+        renderStage();
+      });
+    });
+    document.querySelectorAll("[data-stage]").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeStage = button.dataset.stage;
+        renderStage();
+      });
+    });
+
+    renderDataset();
+    renderStage();
+  </script>
+</body>
+</html>

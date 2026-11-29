@@ -1,0 +1,26 @@
+Model,Parameter,Value
+Linear Regression,fit_intercept,True
+Random Forest Regressor,max_depth,20
+Random Forest Regressor,min_samples_leaf,1
+Random Forest Regressor,n_estimators,300
+Random Forest Regressor,max_features,0.8
+Random Forest Regressor,random_state,42
+Random Forest Regressor,n_jobs,4
+Gradient Boosting Regressor,learning_rate,0.1
+Gradient Boosting Regressor,max_depth,2
+Gradient Boosting Regressor,n_estimators,800
+Gradient Boosting Regressor,loss,huber
+Gradient Boosting Regressor,random_state,42
+AdaBoost Regressor,learning_rate,1.5
+AdaBoost Regressor,n_estimators,400
+AdaBoost Regressor,loss,linear
+AdaBoost Regressor,random_state,42
+XGBoost Regressor,learning_rate,0.05
+XGBoost Regressor,max_depth,3
+XGBoost Regressor,n_estimators,800
+XGBoost Regressor,subsample,0.8
+XGBoost Regressor,objective,reg:squarederror
+XGBoost Regressor,tree_method,hist
+XGBoost Regressor,random_state,42
+XGBoost Regressor,n_jobs,1
+XGBoost Regressor,verbosity,0

@@ -1,0 +1,11 @@
+Feature,Coefficient,Absolute_coefficient
+num_nocap__load_x_complexity,122.60237030827174,122.60237030827174
+num_nocap__Product_Complexity_Index,-57.35584068346479,57.35584068346479
+machine_type__Machine_Type_Laser_Cutter,35.34128502472453,35.34128502472453
+binary_flags__long_maintenance_flag,32.787020656160706,32.787020656160706
+num_nocap__Spindle_Load_pct,-29.568904349489255,29.568904349489255
+binary_flags__high_load_flag,21.341610242268402,21.341610242268402
+num_nocap__Operating_Hours_per_Day,20.875394351584518,20.875394351584518
+num_nocap__Ambient_Temperature_C,-18.98440066374192,18.98440066374192
+num_nocap__wear_x_maintenance,16.024739715342996,16.024739715342996
+num_nocap__Cycle_Time_sec,13.51399158987337,13.51399158987337

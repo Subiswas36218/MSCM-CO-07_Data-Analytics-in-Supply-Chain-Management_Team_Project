@@ -1,0 +1,5 @@
+Machine_Type,Cases,MAE,Mean_residual
+CNC_Grinder,420,12.39,0.92
+CNC_Lathe,414,12.74,-1.41
+CNC_Mill,701,12.9,-0.15
+Laser_Cutter,366,14.82,0.7
